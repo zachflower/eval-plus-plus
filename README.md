@@ -43,15 +43,6 @@ const analysis = await evil(`
 `);
 ```
 
-### Template Literal Syntax ✨
-
-```javascript
-import { evilTemplate } from 'eval-plus-plus';
-
-const x = 10;
-const answer = await evilTemplate`What is ${x} squared?`;
-```
-
 ## Configuration
 
 Use `createEvil` for custom configuration:
@@ -92,10 +83,6 @@ Default evaluation function.
 ### `createEvil(options?: EvilOptions): (code: string) => Promise<string>`
 
 Factory function to create a configured evaluator.
-
-### `evilTemplate`
-
-Tagged template literal for inline evaluation.
 
 ### `cleanup(): Promise<void>`
 

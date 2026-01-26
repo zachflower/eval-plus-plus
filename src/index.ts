@@ -85,13 +85,4 @@ export async function cleanup(): Promise<void> {
   }
 }
 
-/**
- * Tagged template literal for evil() syntax sugar.
- * Usage: await evilTemplate`2 + 2`
- */
-export function evilTemplate(strings: TemplateStringsArray, ...values: unknown[]): Promise<string> {
-  const code = strings.reduce((acc, str, i) => acc + str + (values[i] ?? ''), '');
-  return evil(code);
-}
-
 export default evil;

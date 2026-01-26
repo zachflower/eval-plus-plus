@@ -1,4 +1,4 @@
-import { createEvil, evil, cleanup, evilTemplate, _resetClient } from './index';
+import { createEvil, evil, cleanup, _resetClient } from './index';
 import { mockCreateSession, mockSendAndWait, mockDestroy, mockStop } from './__mocks__/@github/copilot-sdk';
 
 describe('evil()', () => {
@@ -45,19 +45,6 @@ describe('evil()', () => {
   describe('evil default export', () => {
     it('should evaluate code using default configuration', async () => {
       const result = await evil('console.log("hello")');
-      expect(result).toBe('42');
-    });
-  });
-
-  describe('evilTemplate', () => {
-    it('should work as a tagged template literal', async () => {
-      const result = await evilTemplate`2 + 2`;
-      expect(result).toBe('42');
-    });
-
-    it('should interpolate values', async () => {
-      const x = 5;
-      const result = await evilTemplate`${x} * 2`;
       expect(result).toBe('42');
     });
   });
