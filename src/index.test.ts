@@ -51,9 +51,17 @@ describe('evil()', () => {
   });
 
   describe('cleanup', () => {
-    it('should stop the client', async () => {
-      createEvil();
+    it('should be a no-op (clients are automatically cleaned up)', async () => {
+      // cleanup() is now deprecated and does nothing
       await cleanup();
+      // Just verify it doesn't throw
+      expect(true).toBe(true);
+    });
+
+    it('should automatically cleanup client after evil() call', async () => {
+      const evilFn = createEvil();
+      await evilFn('2 + 2');
+      // Verify that stop was called automatically after the evil() call
       expect(mockStop).toHaveBeenCalled();
     });
   });
