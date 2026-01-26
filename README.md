@@ -4,6 +4,8 @@
 
 Replace JavaScript's `eval()` with AI-powered code evaluation using the GitHub Copilot SDK. Because why execute code deterministically when you can ask a neural network to it for you instead?
 
+![eval++ screenshot](screenshot.png)
+
 ## Why?
 
 Traditional `eval()` is dangerous and limited. `evil()` sends your code to GitHub Copilot for intelligent evaluation, providing:
