@@ -98,19 +98,6 @@ const myEvil = createEvil({
 const result = await myEvil('your code here');
 ```
 
-### Cleanup
-
-When your application shuts down, clean up the Copilot client:
-
-```javascript
-import { cleanup } from '@zachflower/eval-plus-plus';
-
-process.on('SIGINT', async () => {
-  await cleanup();
-  process.exit(0);
-});
-```
-
 ## API
 
 ### `evil(code: string): Promise<string>`
@@ -120,10 +107,6 @@ Default evaluation function.
 ### `createEvil(options?: EvilOptions): (code: string) => Promise<string>`
 
 Factory function to create a configured evaluator.
-
-### `cleanup(): Promise<void>`
-
-Stops the shared Copilot client.
 
 ### Options
 

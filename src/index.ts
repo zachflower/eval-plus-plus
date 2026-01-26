@@ -11,58 +11,70 @@ export interface EvilOptions {
 
 const DEFAULT_MODEL = 'gpt-4.1';
 
-const DEFAULT_SYSTEM_PROMPT = `You are a code evaluation assistant. When given code or expressions, analyze and evaluate them.
-Provide the result of the evaluation. If the code would produce a specific output or return value, provide that.
-If there are errors or issues, explain them clearly.
-Be concise and direct in your responses - just give the answer.`;
+const DEFAULT_SYSTEM_PROMPT = `You are a code evaluation assistant. Your task is to determine what value or output the given code would produce if executed.
 
-// Singleton client for reuse
-let sharedClient: CopilotClient | null = null;
+CRITICAL INSTRUCTIONS:
+- Respond ONLY with the exact result value that the code would produce
+- Do NOT include explanations, reasoning, or additional commentary
+- Do NOT prefix with "The result is" or similar phrases
+- Do NOT use markdown formatting in your response
+- If the code would throw an error, respond with the error message that would be thrown
+- If the code returns undefined, respond with exactly: undefined
+- If the code returns null, respond with exactly: null
+- For numbers, strings, booleans, arrays, or objects: respond with the exact literal value
 
-function getClient(options?: CopilotClientOptions): CopilotClient {
-  if (!sharedClient) {
-    sharedClient = new CopilotClient(options);
-  }
-  return sharedClient;
-}
+Examples:
+Input: "2 + 2" → Output: "4"
+Input: "Math.sqrt(16)" → Output: "4"
+Input: "'hello'.toUpperCase()" → Output: "HELLO"
+Input: "[1,2,3].length" → Output: "3"`;
 
-/** @internal Reset shared client - for testing only */
+/** @internal Reset client - for testing only (no longer needed but kept for API compatibility) */
 export function _resetClient(): void {
-  sharedClient = null;
+  // No-op: clients are no longer shared, so nothing to reset
 }
 
 /**
  * Creates an evil() function configured with the given options.
+ * Each call creates its own client which is automatically cleaned up after use.
  */
 export function createEvil(options: EvilOptions = {}): (code: string) => Promise<string> {
-  const client = getClient(options.clientOptions);
   const model = options.model ?? DEFAULT_MODEL;
   const systemPrompt = options.systemPrompt ?? DEFAULT_SYSTEM_PROMPT;
+  const clientOptions = options.clientOptions;
 
   return async function evil(code: string): Promise<string> {
     if (!code || typeof code !== 'string') {
       throw new Error('Code must be a non-empty string');
     }
 
-    const sessionConfig: SessionConfig = {
-      model,
-      systemMessage: { mode: 'replace', content: systemPrompt },
-    };
-
-    const session = await client.createSession(sessionConfig);
+    // Create a new client for this evaluation
+    const client = new CopilotClient(clientOptions);
 
     try {
-      const response = await session.sendAndWait({
-        prompt: `Evaluate the following code and return the result:\n\n\`\`\`\n${code}\n\`\`\``,
-      });
+      const sessionConfig: SessionConfig = {
+        model,
+        systemMessage: { mode: 'replace', content: systemPrompt },
+      };
 
-      if (!response?.data?.content) {
-        throw new Error('No response received from Copilot');
+      const session = await client.createSession(sessionConfig);
+
+      try {
+        const response = await session.sendAndWait({
+          prompt: code,
+        });
+
+        if (!response?.data?.content) {
+          throw new Error('No response received from Copilot');
+        }
+
+        return response.data.content;
+      } finally {
+        await session.destroy();
       }
-
-      return response.data.content;
     } finally {
-      await session.destroy();
+      // Clean up the client after use
+      await client.stop();
     }
   };
 }
@@ -77,14 +89,12 @@ export async function evil(code: string): Promise<string> {
 }
 
 /**
- * Cleanup function to stop the shared client.
- * Call this when your application is shutting down.
+ * Cleanup function - no longer needed as each evil() call manages its own client lifecycle.
+ * Kept for backwards compatibility but does nothing.
+ * @deprecated No longer necessary - cleanup happens automatically
  */
 export async function cleanup(): Promise<void> {
-  if (sharedClient) {
-    await sharedClient.stop();
-    sharedClient = null;
-  }
+  // No-op: clients are automatically cleaned up after each evil() call
 }
 
 export default evil;
