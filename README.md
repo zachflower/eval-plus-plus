@@ -20,9 +20,46 @@ Traditional `eval()` is dangerous and limited. `evil()` sends your code to GitHu
 npm install eval-plus-plus
 ```
 
-**Prerequisites:**
-- [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli) installed and authenticated
-- Node.js >= 18.0.0
+## Setup
+
+### 1. Install the GitHub Copilot CLI
+
+```bash
+# Using npm
+npm install -g @github/copilot-cli
+
+# Or using Homebrew (macOS)
+brew install github/gh/copilot-cli
+```
+
+### 2. Authenticate with GitHub
+
+```bash
+copilot auth login
+```
+
+This opens a browser for GitHub OAuth. You'll need a [GitHub Copilot subscription](https://github.com/features/copilot#pricing) (free tier available with limited usage).
+
+### 3. Verify it works
+
+```bash
+copilot --version
+```
+
+### Using Your Own API Keys (BYOK)
+
+If you prefer to use your own API keys instead of Copilot billing:
+
+```javascript
+import { createEvil } from 'eval-plus-plus';
+
+const evil = createEvil({
+  clientOptions: {
+    // Use your own OpenAI, Azure, or Anthropic keys
+    // See Copilot SDK docs for provider configuration
+  }
+});
+```
 
 ## Quick Start
 
@@ -122,8 +159,8 @@ await evil('JSON.parse("{invalid}")');
 ## Requirements
 
 - Node.js >= 18.0.0
-- [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli) installed and authenticated
-- GitHub Copilot subscription
+- GitHub Copilot CLI (see [Setup](#setup))
+- GitHub Copilot subscription ([free tier available](https://github.com/features/copilot#pricing))
 
 ## License
 
