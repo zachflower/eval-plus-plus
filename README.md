@@ -7,7 +7,7 @@ Replace JavaScript's `eval()` with AI-powered code evaluation using the GitHub C
 
 ## Why?
 
-Traditional `eval()` is dangerous and limited. `eval++` sends your code to GitHub Copilot for intelligent evaluation, providing:
+Traditional `eval()` is dangerous and limited. `evil()` sends your code to GitHub Copilot for intelligent evaluation, providing:
 
 - **Safe evaluation** - Code is analyzed, not executed locally
 - **Natural language understanding** - Ask questions about code
@@ -27,14 +27,14 @@ npm install eval-plus-plus
 ## Quick Start
 
 ```javascript
-import evalPlusPlus from 'eval-plus-plus';
+import evil from 'eval-plus-plus';
 
 // Evaluate code
-const result = await evalPlusPlus('2 + 2');
+const result = await evil('2 + 2');
 console.log(result); // "4"
 
 // Analyze complex code
-const analysis = await evalPlusPlus(`
+const analysis = await evil(`
   function fibonacci(n) {
     if (n <= 1) return n;
     return fibonacci(n - 1) + fibonacci(n - 2);
@@ -43,26 +43,23 @@ const analysis = await evalPlusPlus(`
 `);
 ```
 
-### For the vibes ✨
+### Template Literal Syntax ✨
 
 ```javascript
-// Import as 'eval' (shadows built-in, use with care!)
-import { eval as evalPP } from 'eval-plus-plus';
-const result = await evalPP('Math.PI * 2');
+import { evilTemplate } from 'eval-plus-plus';
 
-// Or use the template literal syntax
-import { evalTemplate } from 'eval-plus-plus';
-const answer = await evalTemplate`What is ${2} + ${2}?`;
+const x = 10;
+const answer = await evilTemplate`What is ${x} squared?`;
 ```
 
 ## Configuration
 
-Use `createEval` for custom configuration:
+Use `createEvil` for custom configuration:
 
 ```javascript
-import { createEval } from 'eval-plus-plus';
+import { createEvil } from 'eval-plus-plus';
 
-const myEval = createEval({
+const myEvil = createEvil({
   model: 'gpt-4o',                  // Optional: specific model
   systemPrompt: 'You are a...',     // Optional: custom system prompt
   clientOptions: {                  // Optional: Copilot client options
@@ -70,7 +67,7 @@ const myEval = createEval({
   },
 });
 
-const result = await myEval('your code here');
+const result = await myEvil('your code here');
 ```
 
 ### Cleanup
@@ -88,15 +85,15 @@ process.on('SIGINT', async () => {
 
 ## API
 
-### `evalPlusPlus(code: string): Promise<string>`
+### `evil(code: string): Promise<string>`
 
 Default evaluation function.
 
-### `createEval(options?: EvalPlusPlusOptions): (code: string) => Promise<string>`
+### `createEvil(options?: EvilOptions): (code: string) => Promise<string>`
 
 Factory function to create a configured evaluator.
 
-### `evalTemplate`
+### `evilTemplate`
 
 Tagged template literal for inline evaluation.
 
@@ -116,13 +113,13 @@ Stops the shared Copilot client.
 
 ### Basic Arithmetic
 ```javascript
-await evalPlusPlus('Math.sqrt(16) * 2');
+await evil('Math.sqrt(16) * 2');
 // "8"
 ```
 
 ### Code Explanation
 ```javascript
-await evalPlusPlus(`
+await evil(`
   const arr = [1, 2, 3, 4, 5];
   arr.reduce((a, b) => a + b, 0)
 `);
@@ -131,7 +128,7 @@ await evalPlusPlus(`
 
 ### Error Analysis
 ```javascript
-await evalPlusPlus('JSON.parse("{invalid}")');
+await evil('JSON.parse("{invalid}")');
 // "This would throw a SyntaxError because the JSON is malformed..."
 ```
 

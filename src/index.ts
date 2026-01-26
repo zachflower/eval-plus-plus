@@ -1,6 +1,6 @@
 import { CopilotClient, type CopilotClientOptions, type SessionConfig } from '@github/copilot-sdk';
 
-export interface EvalPlusPlusOptions {
+export interface EvilOptions {
   /** Model to use for evaluation */
   model?: string;
   /** Custom system prompt */
@@ -24,15 +24,20 @@ function getClient(options?: CopilotClientOptions): CopilotClient {
   return sharedClient;
 }
 
+/** @internal Reset shared client - for testing only */
+export function _resetClient(): void {
+  sharedClient = null;
+}
+
 /**
- * Creates an eval++ function configured with the given options.
+ * Creates an evil() function configured with the given options.
  */
-export function createEval(options: EvalPlusPlusOptions = {}): (code: string) => Promise<string> {
+export function createEvil(options: EvilOptions = {}): (code: string) => Promise<string> {
   const client = getClient(options.clientOptions);
   const model = options.model;
   const systemPrompt = options.systemPrompt ?? DEFAULT_SYSTEM_PROMPT;
 
-  return async function evalPlusPlus(code: string): Promise<string> {
+  return async function evil(code: string): Promise<string> {
     if (!code || typeof code !== 'string') {
       throw new Error('Code must be a non-empty string');
     }
@@ -61,11 +66,11 @@ export function createEval(options: EvalPlusPlusOptions = {}): (code: string) =>
 }
 
 /**
- * Default eval++ instance using default configuration.
+ * Default evil() instance using default configuration.
  * Requires Copilot CLI to be installed and authenticated.
  */
-export async function evalPlusPlus(code: string): Promise<string> {
-  const fn = createEval();
+export async function evil(code: string): Promise<string> {
+  const fn = createEvil();
   return fn(code);
 }
 
@@ -80,16 +85,13 @@ export async function cleanup(): Promise<void> {
   }
 }
 
-// Fun alias for the vibes ✨
-export { evalPlusPlus as eval, createEval as createEvalPlusPlus };
-
 /**
- * Tagged template literal for eval++ syntax sugar.
- * Usage: await eval`2 + 2`
+ * Tagged template literal for evil() syntax sugar.
+ * Usage: await evilTemplate`2 + 2`
  */
-export function evalTemplate(strings: TemplateStringsArray, ...values: unknown[]): Promise<string> {
+export function evilTemplate(strings: TemplateStringsArray, ...values: unknown[]): Promise<string> {
   const code = strings.reduce((acc, str, i) => acc + str + (values[i] ?? ''), '');
-  return evalPlusPlus(code);
+  return evil(code);
 }
 
-export default evalPlusPlus;
+export default evil;
