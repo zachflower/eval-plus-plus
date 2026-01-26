@@ -29,14 +29,8 @@ Input: "Math.sqrt(16)" → Output: "4"
 Input: "'hello'.toUpperCase()" → Output: "HELLO"
 Input: "[1,2,3].length" → Output: "3"`;
 
-/** @internal Reset client - for testing only (no longer needed but kept for API compatibility) */
-export function _resetClient(): void {
-  // No-op: clients are no longer shared, so nothing to reset
-}
-
 /**
  * Creates an evil() function configured with the given options.
- * Each call creates its own client which is automatically cleaned up after use.
  */
 export function createEvil(options: EvilOptions = {}): (code: string) => Promise<string> {
   const model = options.model ?? DEFAULT_MODEL;
@@ -48,7 +42,6 @@ export function createEvil(options: EvilOptions = {}): (code: string) => Promise
       throw new Error('Code must be a non-empty string');
     }
 
-    // Create a new client for this evaluation
     const client = new CopilotClient(clientOptions);
 
     try {
@@ -73,7 +66,6 @@ export function createEvil(options: EvilOptions = {}): (code: string) => Promise
         await session.destroy();
       }
     } finally {
-      // Clean up the client after use
       await client.stop();
     }
   };
@@ -86,15 +78,6 @@ export function createEvil(options: EvilOptions = {}): (code: string) => Promise
 export async function evil(code: string): Promise<string> {
   const fn = createEvil();
   return fn(code);
-}
-
-/**
- * Cleanup function - no longer needed as each evil() call manages its own client lifecycle.
- * Kept for backwards compatibility but does nothing.
- * @deprecated No longer necessary - cleanup happens automatically
- */
-export async function cleanup(): Promise<void> {
-  // No-op: clients are automatically cleaned up after each evil() call
 }
 
 export default evil;

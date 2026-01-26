@@ -1,8 +1,8 @@
 /**
- * Basic Usage Example
- * ====================
+ * Basic Usage Example - JavaScript
+ * ==================================
  * 
- * This example demonstrates the simplest way to use eval-plus-plus.
+ * This example demonstrates the simplest way to use eval-plus-plus with JavaScript.
  * The `evil()` function sends code to GitHub Copilot for "evaluation"
  * and returns the AI's interpretation of the result.
  * 
@@ -24,7 +24,7 @@ import evil from '../dist/index.js';
 // The most basic use case - evaluating a mathematical expression.
 // Unlike regular eval(), this sends the expression to an AI model.
 
-console.log('\nExample 1: Simple Arithmetic');
+console.log('\n Example 1: Simple Arithmetic');
 console.log('   Code: 2 + 2');
 
 const arithmeticResult = await evil('2 + 2');
@@ -36,7 +36,7 @@ console.log('   Result:', arithmeticResult);
 // You can use JavaScript's built-in Math functions.
 // The AI will interpret and "evaluate" them.
 
-console.log('\nExample 2: Math Functions');
+console.log('\n Example 2: Math Functions');
 console.log('   Code: Math.sqrt(16) * Math.PI');
 
 const mathResult = await evil('Math.sqrt(16) * Math.PI');
@@ -47,7 +47,7 @@ console.log('   Result:', mathResult);
 // ─────────────────────────────────────────────────────────────────────────
 // String manipulation works too - the AI understands JavaScript semantics.
 
-console.log('\nExample 3: String Operations');
+console.log('\n Example 3: String Operations');
 console.log('   Code: "Hello".toLowerCase() + " " + "WORLD".toLowerCase()');
 
 const stringResult = await evil('"Hello".toLowerCase() + " " + "WORLD".toLowerCase()');
@@ -58,7 +58,7 @@ console.log('   Result:', stringResult);
 // ─────────────────────────────────────────────────────────────────────────
 // Common array methods are understood by the model.
 
-console.log('\nExample 4: Array Operations');
+console.log('\n Example 4: Array Operations');
 console.log('   Code: [1, 2, 3, 4, 5].reduce((a, b) => a + b, 0)');
 
 const arrayResult = await evil('[1, 2, 3, 4, 5].reduce((a, b) => a + b, 0)');
@@ -69,7 +69,7 @@ console.log('   Result:', arrayResult);
 // ─────────────────────────────────────────────────────────────────────────
 // You can chain multiple operations in a single expression.
 
-console.log('\nExample 5: Complex Expression');
+console.log('\n Example 5: Complex Expression');
 const complexCode = `
   const numbers = [1, 2, 3, 4, 5];
   const doubled = numbers.map(n => n * 2);
@@ -80,3 +80,9 @@ console.log('   Code:', complexCode.trim().split('\n').map(l => '         ' + l.
 
 const complexResult = await evil(complexCode);
 console.log('   Result:', complexResult);
+
+console.log('\n✓ All examples completed successfully!');
+
+// Note: The Copilot SDK keeps some event loop handles alive even after client.stop().
+// In a CLI script, explicitly exit to ensure the process terminates promptly.
+process.exit(0);
