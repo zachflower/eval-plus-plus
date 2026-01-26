@@ -1,6 +1,6 @@
 {
   "name": "@zachflower/eval-plus-plus",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Replace eval() with AI-powered code evaluation using GitHub Copilot SDK",
   "type": "module",
   "main": "dist/index.js",
