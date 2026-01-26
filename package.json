@@ -36,6 +36,6 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.71.2"
+    "@github/copilot-sdk": "^0.1.18"
   }
 }

@@ -3,11 +3,11 @@
 [![npm version](https://badge.fury.io/js/eval-plus-plus.svg)](https://www.npmjs.com/package/eval-plus-plus)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Replace JavaScript's `eval()` with AI-powered code evaluation using the Anthropic Claude API.
+Replace JavaScript's `eval()` with AI-powered code evaluation using the GitHub Copilot SDK.
 
 ## Why?
 
-Traditional `eval()` is dangerous and limited. `eval++` sends your code to Claude for intelligent evaluation, providing:
+Traditional `eval()` is dangerous and limited. `eval++` sends your code to GitHub Copilot for intelligent evaluation, providing:
 
 - **Safe evaluation** - Code is analyzed, not executed locally
 - **Natural language understanding** - Ask questions about code
@@ -20,17 +20,18 @@ Traditional `eval()` is dangerous and limited. `eval++` sends your code to Claud
 npm install eval-plus-plus
 ```
 
+**Prerequisites:**
+- [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli) installed and authenticated
+- Node.js >= 18.0.0
+
 ## Quick Start
 
 ```javascript
 import evalPlusPlus from 'eval-plus-plus';
 
-// Set your API key
-process.env.ANTHROPIC_API_KEY = 'your-api-key';
-
 // Evaluate code
 const result = await evalPlusPlus('2 + 2');
-console.log(result); // "The result of 2 + 2 is 4"
+console.log(result); // "4"
 
 // Analyze complex code
 const analysis = await evalPlusPlus(`
@@ -42,6 +43,18 @@ const analysis = await evalPlusPlus(`
 `);
 ```
 
+### For the vibes ✨
+
+```javascript
+// Import as 'eval' (shadows built-in, use with care!)
+import { eval as evalPP } from 'eval-plus-plus';
+const result = await evalPP('Math.PI * 2');
+
+// Or use the template literal syntax
+import { evalTemplate } from 'eval-plus-plus';
+const answer = await evalTemplate`What is ${2} + ${2}?`;
+```
+
 ## Configuration
 
 Use `createEval` for custom configuration:
@@ -50,40 +63,61 @@ Use `createEval` for custom configuration:
 import { createEval } from 'eval-plus-plus';
 
 const myEval = createEval({
-  apiKey: 'your-api-key',           // Optional: defaults to ANTHROPIC_API_KEY env var
-  model: 'claude-sonnet-4-20250514',       // Optional: Claude model to use
-  maxTokens: 2048,                  // Optional: max response tokens
+  model: 'gpt-4o',                  // Optional: specific model
   systemPrompt: 'You are a...',     // Optional: custom system prompt
+  clientOptions: {                  // Optional: Copilot client options
+    cliPath: '/usr/local/bin/copilot',
+  },
 });
 
 const result = await myEval('your code here');
+```
+
+### Cleanup
+
+When your application shuts down, clean up the Copilot client:
+
+```javascript
+import { cleanup } from 'eval-plus-plus';
+
+process.on('SIGINT', async () => {
+  await cleanup();
+  process.exit(0);
+});
 ```
 
 ## API
 
 ### `evalPlusPlus(code: string): Promise<string>`
 
-Default evaluation function using environment variables.
+Default evaluation function.
 
 ### `createEval(options?: EvalPlusPlusOptions): (code: string) => Promise<string>`
 
 Factory function to create a configured evaluator.
 
-#### Options
+### `evalTemplate`
+
+Tagged template literal for inline evaluation.
+
+### `cleanup(): Promise<void>`
+
+Stops the shared Copilot client.
+
+### Options
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `apiKey` | `string` | `process.env.ANTHROPIC_API_KEY` | Anthropic API key |
-| `model` | `string` | `'claude-sonnet-4-20250514'` | Claude model to use |
-| `maxTokens` | `number` | `1024` | Maximum tokens in response |
+| `model` | `string` | (Copilot default) | Model to use |
 | `systemPrompt` | `string` | (see source) | Custom system prompt |
+| `clientOptions` | `CopilotClientOptions` | `{}` | Copilot SDK client options |
 
 ## Examples
 
 ### Basic Arithmetic
 ```javascript
 await evalPlusPlus('Math.sqrt(16) * 2');
-// "Math.sqrt(16) returns 4, multiplied by 2 gives 8"
+// "8"
 ```
 
 ### Code Explanation
@@ -92,7 +126,7 @@ await evalPlusPlus(`
   const arr = [1, 2, 3, 4, 5];
   arr.reduce((a, b) => a + b, 0)
 `);
-// "This code sums all elements in the array. The result is 15."
+// "15"
 ```
 
 ### Error Analysis
@@ -104,7 +138,8 @@ await evalPlusPlus('JSON.parse("{invalid}")');
 ## Requirements
 
 - Node.js >= 18.0.0
-- Anthropic API key
+- [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli) installed and authenticated
+- GitHub Copilot subscription
 
 ## License
 
