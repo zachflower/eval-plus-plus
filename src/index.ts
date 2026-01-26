@@ -9,6 +9,8 @@ export interface EvilOptions {
   clientOptions?: CopilotClientOptions;
 }
 
+const DEFAULT_MODEL = 'gpt-4.1';
+
 const DEFAULT_SYSTEM_PROMPT = `You are a code evaluation assistant. When given code or expressions, analyze and evaluate them.
 Provide the result of the evaluation. If the code would produce a specific output or return value, provide that.
 If there are errors or issues, explain them clearly.
@@ -34,7 +36,7 @@ export function _resetClient(): void {
  */
 export function createEvil(options: EvilOptions = {}): (code: string) => Promise<string> {
   const client = getClient(options.clientOptions);
-  const model = options.model;
+  const model = options.model ?? DEFAULT_MODEL;
   const systemPrompt = options.systemPrompt ?? DEFAULT_SYSTEM_PROMPT;
 
   return async function evil(code: string): Promise<string> {
@@ -43,7 +45,7 @@ export function createEvil(options: EvilOptions = {}): (code: string) => Promise
     }
 
     const sessionConfig: SessionConfig = {
-      ...(model && { model }),
+      model,
       systemMessage: { mode: 'replace', content: systemPrompt },
     };
 

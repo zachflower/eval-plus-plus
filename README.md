@@ -3,16 +3,24 @@
 [![npm version](https://badge.fury.io/js/eval-plus-plus.svg)](https://www.npmjs.com/package/eval-plus-plus)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Replace JavaScript's `eval()` with AI-powered code evaluation using the GitHub Copilot SDK.
+Replace JavaScript's `eval()` with AI-powered code evaluation using the GitHub Copilot SDK. Because why execute code deterministically when you can ask a neural network to it for you instead?
 
 ## Why?
 
 Traditional `eval()` is dangerous and limited. `evil()` sends your code to GitHub Copilot for intelligent evaluation, providing:
 
-- **Safe evaluation** - Code is analyzed, not executed locally
-- **Natural language understanding** - Ask questions about code
-- **Error explanations** - Get helpful explanations instead of cryptic errors
-- **Code analysis** - Understand what code does without running it
+- **"Safe" evaluation** - Code is analyzed, not executed locally (it's also not executed correctly, but hey, safety first)
+- **Natural language understanding** - Ask questions about code (and receive confident, occasionally accurate answers)
+- **Error explanations** - Get helpful explanations instead of cryptic errors (trade one kind of confusion for another)
+- **Code analysis** - Understand what code does without running it (results may vary, void where prohibited)
+
+## Why Not?
+
+- Your code now requires an internet connection to do basic math
+- Latency measured in "please hold" rather than milliseconds  
+- Non-deterministic arithmetic (2 + 2 = 4, probably)
+- Your billing department will have questions
+- This is mass insanity dressed up as a npm package
 
 ## Installation
 
@@ -161,7 +169,27 @@ await evil('JSON.parse("{invalid}")');
 - Node.js >= 18.0.0
 - GitHub Copilot CLI (see [Setup](#setup))
 - GitHub Copilot subscription ([free tier available](https://github.com/features/copilot#pricing))
+- A willingness to explain your life choices to future maintainers
+
+## FAQ
+
+**Q: Should I use this?**  
+A: No.
+
+**Q: Is this faster than regular eval?**  
+A: Absolutely not.
+
+**Q: Is this more accurate than regular eval?**  
+A: Also no.
+
+**Q: Is this safer than regular eval?**  
+A: It's *different*. You've traded "arbitrary code execution" for "paying money to get wrong answers from the cloud." Pick your poison.
+
+**Q: Why does this exist?**  
+A: We asked ourselves "what if eval, but worse?" and then we couldn't stop.
 
 ## License
 
 MIT © 2024
+
+*By using this software, you acknowledge that this is a terrible idea and you're doing it anyway.*
