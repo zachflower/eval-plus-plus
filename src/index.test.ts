@@ -1,3 +1,4 @@
+import { jest, describe, it, expect, beforeEach, afterAll } from '@jest/globals';
 import { createEvil, evil, cleanup, _resetClient } from './index';
 import { mockCreateSession, mockSendAndWait, mockDestroy, mockStop } from './__mocks__/@github/copilot-sdk';
 
