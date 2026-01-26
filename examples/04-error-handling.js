@@ -13,7 +13,7 @@
  *   4. Build the project: npm run build
  * 
  * Run this example:
- *   node examples/03-error-handling.js
+ *   node examples/04-error-handling.js
  */
 
 import evil from '../dist/index.js';
@@ -24,7 +24,7 @@ import evil from '../dist/index.js';
 // evil() validates its input and throws if you pass empty or non-string values.
 // This is a synchronous validation that happens before any API call.
 
-console.log('\nExample 1: Invalid Input Handling');
+console.log('\n Example 1: Invalid Input Handling');
 
 console.log('   Testing empty string...');
 try {
@@ -53,7 +53,7 @@ try {
 // Regular eval() would throw a SyntaxError. evil() asks the AI to analyze
 // the broken code and typically explains what's wrong.
 
-console.log('\nExample 2: Syntactically Invalid Code');
+console.log('\n Example 2: Syntactically Invalid Code');
 
 const brokenCode = 'function( { return 42 }';
 console.log('   Code:', brokenCode);
@@ -67,7 +67,7 @@ console.log('   AI Response:', syntaxResult);
 // Code that would throw at runtime is analyzed by the AI instead.
 // The AI explains what would happen if this code were actually executed.
 
-console.log('\nExample 3: Runtime Errors');
+console.log('\n Example 3: Runtime Errors');
 
 const runtimeErrorCode = 'JSON.parse("{invalid json}")';
 console.log('   Code:', runtimeErrorCode);
@@ -81,7 +81,7 @@ console.log('   AI Response:', runtimeResult);
 // References to undefined variables would throw ReferenceError in real eval().
 // The AI typically identifies the issue and explains it.
 
-console.log('\nExample 4: Undefined Variables');
+console.log('\n Example 4: Undefined Variables');
 
 const undefinedVarCode = 'someUndefinedVariable + 10';
 console.log('   Code:', undefinedVarCode);
@@ -95,7 +95,7 @@ console.log('   AI Response:', undefinedResult);
 // JavaScript doesn't throw on division by zero (returns Infinity or NaN).
 // The AI should correctly identify the result.
 
-console.log('\nExample 5: Division by Zero');
+console.log('\n Example 5: Division by Zero');
 
 const divisionCode = '1 / 0';
 console.log('   Code:', divisionCode);
@@ -114,7 +114,7 @@ console.log('   AI Response:', nanResult);
 // ─────────────────────────────────────────────────────────────────────────
 // You can include error handling in the code you're evaluating.
 
-console.log('\nExample 6: Try-Catch in Evaluated Code');
+console.log('\n Example 6: Try-Catch in Evaluated Code');
 
 const tryCatchCode = `
   try {
@@ -133,7 +133,7 @@ console.log('   AI Response:', tryCatchResult);
 // ─────────────────────────────────────────────────────────────────────────
 // Here's a recommended pattern for handling errors in your application.
 
-console.log('\nExample 7: Graceful Error Handling Pattern');
+console.log('\n Example 7: Graceful Error Handling Pattern');
 
 async function safeEvil(code) {
   try {
@@ -151,3 +151,11 @@ console.log('   Valid code result:', validResult);
 // Test with invalid input
 const invalidResult = await safeEvil('');
 console.log('   Invalid input result:', invalidResult);
+
+console.log('\n✓ All error handling examples completed successfully!');
+
+
+
+// Note: The Copilot SDK keeps some event loop handles alive even after client.stop().
+// In a CLI script, explicitly exit to ensure the process terminates promptly.
+process.exit(0);

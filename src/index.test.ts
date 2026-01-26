@@ -1,15 +1,10 @@
-import { jest, describe, it, expect, beforeEach, afterAll } from '@jest/globals';
-import { createEvil, evil, cleanup, _resetClient } from './index';
+import { jest, describe, it, expect, beforeEach } from '@jest/globals';
+import { createEvil, evil } from './index';
 import { mockCreateSession, mockSendAndWait, mockDestroy, mockStop } from './__mocks__/@github/copilot-sdk';
 
 describe('evil()', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    _resetClient();
-  });
-
-  afterAll(async () => {
-    await cleanup();
   });
 
   describe('createEvil', () => {
@@ -30,6 +25,7 @@ describe('evil()', () => {
       expect(mockCreateSession).toHaveBeenCalled();
       expect(mockSendAndWait).toHaveBeenCalled();
       expect(mockDestroy).toHaveBeenCalled();
+      expect(mockStop).toHaveBeenCalled();
     });
 
     it('should throw on empty code', async () => {
@@ -47,22 +43,6 @@ describe('evil()', () => {
     it('should evaluate code using default configuration', async () => {
       const result = await evil('console.log("hello")');
       expect(result).toBe('42');
-    });
-  });
-
-  describe('cleanup', () => {
-    it('should be a no-op (clients are automatically cleaned up)', async () => {
-      // cleanup() is now deprecated and does nothing
-      await cleanup();
-      // Just verify it doesn't throw
-      expect(true).toBe(true);
-    });
-
-    it('should automatically cleanup client after evil() call', async () => {
-      const evilFn = createEvil();
-      await evilFn('2 + 2');
-      // Verify that stop was called automatically after the evil() call
-      expect(mockStop).toHaveBeenCalled();
     });
   });
 });

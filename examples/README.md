@@ -25,7 +25,7 @@ Before running these examples, make sure you have:
 ## Examples
 
 ### [01-basic-usage.js](./01-basic-usage.js)
-**Start here!** Demonstrates the simplest ways to use eval-plus-plus:
+**Start here!** Demonstrates the simplest ways to use eval-plus-plus with JavaScript:
 - Simple arithmetic evaluation
 - Math functions
 - String operations
@@ -36,18 +36,37 @@ Before running these examples, make sure you have:
 node examples/01-basic-usage.js
 ```
 
-### [02-custom-configuration.js](./02-custom-configuration.js)
-Learn how to customize eval-plus-plus behavior:
-- Custom system prompts for different behaviors
-- Specifying AI models
-- Creating multiple configured instances
-- Strict vs verbose output modes
+### [02-multi-language.js](./02-multi-language.js)
+Evaluate code from different programming languages:
+- Python list comprehensions
+- Ruby array methods
+- Go functions
+- Rust vector operations
+- Java streams
+- PHP array functions
+- C++ STL
+- SQL queries
 
 ```bash
-node examples/02-custom-configuration.js
+node examples/02-multi-language.js
 ```
 
-### [03-error-handling.js](./03-error-handling.js)
+### [03-natural-language.js](./03-natural-language.js)
+"Evaluate" natural language expressions and word problems:
+- Mathematical word problems
+- Plain English arithmetic
+- Unit conversions
+- Logical reasoning
+- Shakespearean and Pirate speak (for fun!)
+- Time calculations
+- Percentage problems
+- Binary/emoji math
+
+```bash
+node examples/03-natural-language.js
+```
+
+### [04-error-handling.js](./04-error-handling.js)
 Understand how errors work in eval-plus-plus:
 - Input validation errors
 - How syntactically invalid code is handled
@@ -55,20 +74,7 @@ Understand how errors work in eval-plus-plus:
 - Graceful error handling patterns
 
 ```bash
-node examples/03-error-handling.js
-```
-
-### [04-code-analysis.js](./04-code-analysis.js)
-Advanced use cases beyond simple evaluation:
-- Time/space complexity analysis
-- Security auditing
-- Code explanation for beginners
-- Test case generation
-- Refactoring suggestions
-- Documentation generation
-
-```bash
-node examples/04-code-analysis.js
+node examples/04-error-handling.js
 ```
 
 ## Running All Examples
@@ -76,9 +82,9 @@ node examples/04-code-analysis.js
 ```bash
 # Run each example in sequence
 node examples/01-basic-usage.js
-node examples/02-custom-configuration.js
-node examples/03-error-handling.js
-node examples/04-code-analysis.js
+node examples/02-multi-language.js
+node examples/03-natural-language.js
+node examples/04-error-handling.js
 ```
 
 ## Important Notes
@@ -87,14 +93,15 @@ node examples/04-code-analysis.js
 - **Non-deterministic**: Results from AI evaluation may vary between runs
 - **Network Required**: These examples require an active internet connection
 - **Authentication**: Make sure `copilot auth login` has been completed successfully
+- **Auto-Exit**: Examples now automatically exit after completion (no manual cleanup needed!)
 
 ## Tips
 
 1. **Start Simple**: Begin with `01-basic-usage.js` to understand the basics
 2. **Experiment**: Modify the examples to try your own code snippets
-3. **Custom Prompts**: Check `02-custom-configuration.js` to learn how to change AI behavior
-4. **Error Handling**: Always wrap `evil()` calls in try-catch for production use
-5. **Cleanup**: Call `cleanup()` when your application exits to free resources
+3. **Multi-Language**: Try code from any programming language you know
+4. **Have Fun**: The natural language example shows creative uses beyond traditional code evaluation
+5. **Error Handling**: Always wrap `evil()` calls in try-catch for production use
 
 ## Troubleshooting
 
@@ -111,3 +118,6 @@ node examples/04-code-analysis.js
 - AI evaluation takes longer than local execution
 - Complex code takes more time to analyze
 - Consider adding timeouts for production use
+
+### Examples hang or don't exit
+- This should now be fixed! If you still experience issues, please report them.
