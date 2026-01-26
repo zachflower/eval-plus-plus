@@ -1,5 +1,5 @@
 {
-  "name": "eval-plus-plus",
+  "name": "@zachflower/eval-plus-plus",
   "version": "1.0.0",
   "description": "Replace eval() with AI-powered code evaluation using GitHub Copilot SDK",
   "type": "module",
@@ -30,7 +30,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/eval-plus-plus.git"
+    "url": "https://github.com/zachflower/eval-plus-plus.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   },
   "engines": {
     "node": ">=18.0.0"

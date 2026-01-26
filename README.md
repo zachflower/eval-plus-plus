@@ -1,6 +1,5 @@
 # eval++
 
-[![npm version](https://badge.fury.io/js/eval-plus-plus.svg)](https://www.npmjs.com/package/eval-plus-plus)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Replace JavaScript's `eval()` with AI-powered code evaluation using the GitHub Copilot SDK. Because why execute code deterministically when you can ask a neural network to it for you instead?
@@ -24,9 +23,17 @@ Traditional `eval()` is dangerous and limited. `evil()` sends your code to GitHu
 
 ## Installation
 
+### From GitHub Packages
+
 ```bash
-npm install eval-plus-plus
+# Configure npm to use GitHub Packages for @zachflower scope
+echo "@zachflower:registry=https://npm.pkg.github.com" >> .npmrc
+
+# Install the package
+npm install @zachflower/eval-plus-plus
 ```
+
+Note: You may need to authenticate with GitHub Packages. See [GitHub's documentation](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-to-github-packages) for details.
 
 ## Setup
 
@@ -72,7 +79,7 @@ const evil = createEvil({
 ## Quick Start
 
 ```javascript
-import evil from 'eval-plus-plus';
+import evil from '@zachflower/eval-plus-plus';
 
 // Evaluate code
 const result = await evil('2 + 2');
@@ -93,7 +100,7 @@ const analysis = await evil(`
 Use `createEvil` for custom configuration:
 
 ```javascript
-import { createEvil } from 'eval-plus-plus';
+import { createEvil } from '@zachflower/eval-plus-plus';
 
 const myEvil = createEvil({
   model: 'gpt-4o',                  // Optional: specific model
@@ -111,7 +118,7 @@ const result = await myEvil('your code here');
 When your application shuts down, clean up the Copilot client:
 
 ```javascript
-import { cleanup } from 'eval-plus-plus';
+import { cleanup } from '@zachflower/eval-plus-plus';
 
 process.on('SIGINT', async () => {
   await cleanup();
