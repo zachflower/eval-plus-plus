@@ -1,6 +1,6 @@
 # eval++
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: WTFPL](https://img.shields.io/badge/License-WTFPL-brightgreen.svg)](http://www.wtfpl.net/about/)
 
 Replace JavaScript's `eval()` with AI-powered code evaluation using the GitHub Copilot SDK. Because why execute code deterministically when you can ask a neural network to it for you instead?
 
@@ -59,21 +59,6 @@ This opens a browser for GitHub OAuth. You'll need a [GitHub Copilot subscriptio
 
 ```bash
 copilot --version
-```
-
-### Using Your Own API Keys (BYOK)
-
-If you prefer to use your own API keys instead of Copilot billing:
-
-```javascript
-import { createEvil } from 'eval-plus-plus';
-
-const evil = createEvil({
-  clientOptions: {
-    // Use your own OpenAI, Azure, or Anthropic keys
-    // See Copilot SDK docs for provider configuration
-  }
-});
 ```
 
 ## Quick Start
@@ -197,6 +182,6 @@ A: We asked ourselves "what if eval, but worse?" and then we couldn't stop.
 
 ## License
 
-MIT © 2024
+WTFPL © 2026 Zachary Flower
 
 *By using this software, you acknowledge that this is a terrible idea and you're doing it anyway.*
