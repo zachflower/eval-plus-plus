@@ -163,7 +163,7 @@ A: Also no.
 A: It's *different*. You've traded "arbitrary code execution" for "paying money to get wrong answers from the cloud." Pick your poison.
 
 **Q: Why does this exist?**  
-A: We asked ourselves "what if eval, but worse?" and then we couldn't stop.
+A: I asked myself "what if eval, but worse?" and then couldn't stop.
 
 ## License
 
