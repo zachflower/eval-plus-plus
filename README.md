@@ -165,6 +165,9 @@ A: It's *different*. You've traded "arbitrary code execution" for "paying money 
 **Q: Why does this exist?**  
 A: I asked myself "what if eval, but worse?" and then couldn't stop.
 
+**Q: Why does this support Node 18?**  
+A: The number 18 in numerology is a powerful and complex number, combining the energies of 1 (independence, leadership, new beginnings) and 8 (material success, abundance, authority), while reducing to 9 (the number of humanitarianism, wisdom, and spiritual completion). Why would we use an actively supported dependency when we've got the universe on our side?!
+
 ## License
 
 WTFPL © 2026 Zachary Flower
