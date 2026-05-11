@@ -46,6 +46,6 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "@github/copilot-sdk": "^0.1.18"
+    "@github/copilot-sdk": "^0.1.32"
   }
 }
